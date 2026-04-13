@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Industries | ASP Studios Texas</title>
+  <meta name="description" content="ASP Studios serves entertainment, music, corporate, real estate, healthcare, and government sectors — Emmy-winning production for every industry." />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .ind-nav { display:flex; flex-direction:column; gap:0; position:sticky; top:100px; }
+    .ind-nav-link { font-family:'Inter',sans-serif; font-size:0.78rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--brown); padding:0.8rem 0; border-bottom:1px solid rgba(200,180,154,0.3); text-decoration:none; display:flex; align-items:center; gap:0.6rem; transition:color 0.2s; }
+    .ind-nav-link:hover, .ind-nav-link.active { color:var(--orange); }
+    .ind-nav-link::before { content:''; width:18px; height:1px; background:currentColor; flex-shrink:0; transition:width 0.2s; }
+    .ind-nav-link:hover::before, .ind-nav-link.active::before { width:28px; }
+    .ind-section { padding:5rem 0; border-bottom:1px solid rgba(200,180,154,0.3); scroll-margin-top:120px; }
+    .ind-section:last-child { border-bottom:none; }
+    .ind-icon { width:56px; height:56px; background:rgba(194,106,46,0.1); border:1px solid rgba(194,106,46,0.3); display:flex; align-items:center; justify-content:center; margin-bottom:1.4rem; }
+    .ind-stat-row { display:flex; flex-wrap:wrap; gap:1.5rem; margin:1.4rem 0; }
+    .ind-stat { flex:1; min-width:120px; }
+    .ind-stat-num { font-family:'Playfair Display',serif; font-size:2rem; font-weight:800; color:var(--orange); line-height:1; }
+    .ind-stat-label { font-family:'Inter',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.08em; text-transform:uppercase; color:var(--brown); margin-top:0.3rem; }
+    .tag { font-family:'Inter',sans-serif; font-size:0.62rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--brown); background:var(--bg-secondary); border:1px solid rgba(200,180,154,0.4); padding:0.25rem 0.6rem; }
+    .tag-row { display:flex; flex-wrap:wrap; gap:0.4rem; margin:1rem 0 1.4rem; }
+    @media(max-width:900px){ .ind-layout{ flex-direction:column!important; } .ind-nav{ position:static; flex-direction:row; flex-wrap:wrap; gap:0.2rem; } .ind-nav-link{ padding:0.5rem 0.8rem; border:1px solid rgba(200,180,154,0.3); border-bottom:1px solid rgba(200,180,154,0.3); font-size:0.65rem; } .ind-nav-link::before{ display:none; } }
+  </style>
+</head>
+<body class="is-hero">
+  <div id="nav-slot"></div>
+
+  <header class="page-header">
+    <div class="page-header-overlay"></div><div class="page-header-grain"></div>
+    <div class="container page-header-content">
+      <span class="label">Who We Serve</span>
+      <h1 class="h-page">Industries</h1>
+      <p class="body-lg">Emmy-winning production expertise across the sectors that define Texas business — entertainment, corporate, music, real estate, healthcare, and more.</p>
+    </div>
+  </header>
+
+  <section class="section-pad-lg" style="background:var(--bg-primary);">
+    <div class="container">
+      <div class="ind-layout" style="display:flex;gap:5rem;align-items:flex-start;">
+
+        <!-- Sticky side nav -->
+        <aside style="width:220px;flex-shrink:0;" class="reveal-left">
+          <p style="font-family:'Inter',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--brown);margin-bottom:0.8rem;">Jump To</p>
+          <nav class="ind-nav">
+            <a href="#entertainment" class="ind-nav-link active">Entertainment</a>
+            <a href="#music" class="ind-nav-link">Music &amp; Arts</a>
+            <a href="#corporate" class="ind-nav-link">Corporate</a>
+            <a href="#realestate" class="ind-nav-link">Real Estate</a>
+            <a href="#healthcare" class="ind-nav-link">Healthcare</a>
+            <a href="#government" class="ind-nav-link">Government</a>
+          </nav>
+        </aside>
+
+        <!-- Industry sections -->
+        <div style="flex:1;min-width:0;">
+
+          <!-- ENTERTAINMENT & SPORTS -->
+          <div id="entertainment" class="ind-section reveal">
+            <div class="ind-icon asp-icon asp-icon-ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="1"/><rect x="2" y="5" width="20" height="4" rx="1"/><line x1="6.5" y1="5" x2="5" y2="9"/><line x1="10.5" y1="5" x2="9" y2="9"/><line x1="14.5" y1="5" x2="13" y2="9"/><line x1="18.5" y1="5" x2="17" y2="9"/><line x1="2" y1="14" x2="22" y2="14"/></svg></div>
+            <span class="label" style="margin-bottom:0.4rem;">Entertainment &amp; Sports</span>
+            <h2 class="h-section" style="margin-bottom:1rem;">The Industry That Defines Us</h2>
+            <p class="body-lg" style="margin-bottom:1rem;">Entertainment is ASP's home base. From national broadcast specials to prestige streaming series, we have produced for the biggest names in American television. Our work on <em>Christmas on the Farm with Jill Wagner &amp; Family</em> for Great American Family and <em>Red Table Talk: The Estefans</em> for Facebook Watch represents the highest level of television production — showrunning, directing, and co-executive producing national properties from development through delivery.</p>
+            <p class="body-lg" style="margin-bottom:1.4rem;">We also bring that same broadcast-grade production quality to the sports world — athlete profiles, team brand films, sports documentaries, and event coverage. Texas is home to five major professional sports franchises and a thriving college athletics ecosystem. We understand how to make athletes and organizations look like the champions they are.</p>
+            <div class="ind-stat-row">
+              <div class="ind-stat"><div class="ind-stat-num">Emmy</div><div class="ind-stat-label">Award-Winning</div></div>
+              <div class="ind-stat"><div class="ind-stat-num">17+</div><div class="ind-stat-label">Years in Broadcast</div></div>
+              <div class="ind-stat"><div class="ind-stat-num">5</div><div class="ind-stat-label">DFW Pro Sports Teams</div></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Network TV</span><span class="tag">Streaming</span><span class="tag">Sports</span><span class="tag">Documentaries</span><span class="tag">Live Events</span><span class="tag">Athlete Profiles</span>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Start a Project →</a>
+          </div>
+
+          <!-- MUSIC & ARTS -->
+          <div id="music" class="ind-section reveal">
+            <div class="ind-icon asp-icon asp-icon-ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12 C5 6,8 6,12 12 S19 18,22 12"/></svg></div>
+            <span class="label" style="margin-bottom:0.4rem;">Music &amp; Arts</span>
+            <h2 class="h-section" style="margin-bottom:1rem;">Artist-First. Production-Obsessed.</h2>
+            <p class="body-lg" style="margin-bottom:1rem;">The Dallas–Fort Worth music scene is one of the fastest-growing in America — and ASP Studios is built to serve it. We produce music videos, live performance films, artist EPKs, label content, and concert documentation at the level that artists and their teams demand. Our roots in broadcast production mean every frame looks cinematic, not amateur.</p>
+            <p class="body-lg" style="margin-bottom:1.4rem;">Texas has produced country, hip-hop, norteño, and rock artists with global audiences. We understand the music industry's pace, its visual language, and the unique challenge of making performance feel as alive on screen as it does in the room. ASP delivers content that respects the art while building the artist's brand across every platform — YouTube, streaming, social, and broadcast.</p>
+            <div class="ind-stat-row">
+              <div class="ind-stat"><div class="ind-stat-num">DFW</div><div class="ind-stat-label">Fastest-Growing Scene</div></div>
+              <div class="ind-stat"><div class="ind-stat-num">4K</div><div class="ind-stat-label">Cinematic Delivery</div></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Music Videos</span><span class="tag">EPKs</span><span class="tag">Concert Films</span><span class="tag">Label Content</span><span class="tag">Live Performance</span><span class="tag">Behind-the-Scenes</span>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Start a Project →</a>
+          </div>
+
+          <!-- CORPORATE & FORTUNE 500 -->
+          <div id="corporate" class="ind-section reveal">
+            <div class="ind-icon asp-icon asp-icon-ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="21" x2="12" y2="8"/><line x1="6" y1="21" x2="18" y2="21"/><line x1="9" y1="21" x2="12" y2="15"/><line x1="15" y1="21" x2="12" y2="15"/><path d="M6 10a8 8 0 0 1 12 0"/><path d="M3 6a13 13 0 0 1 18 0"/></svg></div>
+            <span class="label" style="margin-bottom:0.4rem;">Corporate &amp; Fortune 500</span>
+            <h2 class="h-section" style="margin-bottom:1rem;">Enterprise-Grade for Texas's Top Companies</h2>
+            <p class="body-lg" style="margin-bottom:1rem;">Dallas–Fort Worth is home to more Fortune 500 headquarters than any other metro area in the country. ASP Studios brings Emmy-winning production discipline to corporate communications — because organizations that operate at that level cannot afford to look anything less than excellent on screen.</p>
+            <p class="body-lg" style="margin-bottom:1.4rem;">We produce executive communications, investor content, internal culture films, product launches, training and e-learning modules, and enterprise brand campaigns. Our experience working with major broadcast networks means we understand high-stakes production — tight timelines, exacting standards, zero margin for error. Whether you're communicating to a board, a workforce of 50,000, or a national customer base, ASP produces content that performs.</p>
+            <div class="ind-stat-row">
+              <div class="ind-stat"><div class="ind-stat-num">23+</div><div class="ind-stat-label">Fortune 500 in DFW</div></div>
+              <div class="ind-stat"><div class="ind-stat-num">$2T+</div><div class="ind-stat-label">Texas GDP</div></div>
+              <div class="ind-stat"><div class="ind-stat-num">MBE</div><div class="ind-stat-label">Certified Supplier</div></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Executive Comms</span><span class="tag">Investor Content</span><span class="tag">Brand Campaigns</span><span class="tag">Training Video</span><span class="tag">Product Launches</span><span class="tag">Internal Culture</span>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Start a Project →</a>
+          </div>
+
+          <!-- REAL ESTATE & LUXURY -->
+          <div id="realestate" class="ind-section reveal">
+            <div class="ind-icon asp-icon asp-icon-ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="22" x2="22" y2="22"/><line x1="5" y1="22" x2="5" y2="10"/><line x1="19" y1="22" x2="19" y2="10"/><path d="M5 10 Q5 2 12 2 Q19 2 19 10"/></svg></div>
+            <span class="label" style="margin-bottom:0.4rem;">Real Estate &amp; Luxury</span>
+            <h2 class="h-section" style="margin-bottom:1rem;">Cinematic Property. Premium Brand.</h2>
+            <p class="body-lg" style="margin-bottom:1rem;">Texas real estate commands some of the fastest appreciation rates in the nation — and properties at the luxury and commercial level demand visual content that matches their value. ASP produces cinematic property films, developer brand stories, and luxury lifestyle content that elevates listings, attracts investors, and builds developer brands at scale.</p>
+            <p class="body-lg" style="margin-bottom:1.4rem;">From mixed-use developments in Uptown Dallas to luxury ranch properties in Hill Country, we bring broadcast-grade production values to every property we film. Our in-house virtual production stage also enables developers to visualize unbuilt spaces with photorealistic XR environments — turning architectural renderings into immersive experiences for investors and buyers.</p>
+            <div class="ind-stat-row">
+              <div class="ind-stat"><div class="ind-stat-num">#1</div><div class="ind-stat-label">US Growth Metro</div></div>
+              <div class="ind-stat"><div class="ind-stat-num">XR</div><div class="ind-stat-label">Virtual Walkthroughs</div></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Property Films</span><span class="tag">Developer Brands</span><span class="tag">Luxury Lifestyle</span><span class="tag">Virtual Tours (XR)</span><span class="tag">Investor Content</span>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Start a Project →</a>
+          </div>
+
+          <!-- HEALTHCARE & EDUCATION -->
+          <div id="healthcare" class="ind-section reveal">
+            <div class="ind-icon asp-icon asp-icon-ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2,12 5,12 7,6 9,18 11,3 13,21 15,8 17,16 19,12 22,12"/></svg></div>
+            <span class="label" style="margin-bottom:0.4rem;">Healthcare &amp; Education</span>
+            <h2 class="h-section" style="margin-bottom:1rem;">Precision Content. Life-Changing Messaging.</h2>
+            <p class="body-lg" style="margin-bottom:1rem;">Healthcare communicators face the highest stakes in any industry — patient trust, regulatory compliance, and the challenge of explaining complex concepts to diverse audiences. ASP's experience producing the <em>Surgical Theater</em> XR campaign — placing a physician inside a photorealistic virtual surgical environment for a national commercial — demonstrates our ability to operate at the cutting edge of healthcare visualization.</p>
+            <p class="body-lg" style="margin-bottom:1.4rem;">We produce patient education content, physician-facing clinical demonstrations, hospital brand campaigns, pharmaceutical commercials, and academic institution profiles. Texas is home to the Texas Medical Center (the world's largest medical complex), UT Southwestern, Baylor Scott &amp; White, and major academic institutions including UT Dallas, TCU, and SMU. We serve them all.</p>
+            <div class="ind-stat-row">
+              <div class="ind-stat"><div class="ind-stat-num">TMC</div><div class="ind-stat-label">World's Largest Medical Complex</div></div>
+              <div class="ind-stat"><div class="ind-stat-num">XR</div><div class="ind-stat-label">Clinical Visualization</div></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Patient Education</span><span class="tag">Clinical Demo</span><span class="tag">Hospital Branding</span><span class="tag">Pharma Commercials</span><span class="tag">E-Learning</span><span class="tag">XR Visualization</span>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Start a Project →</a>
+          </div>
+
+          <!-- GOVERNMENT & NONPROFIT -->
+          <div id="government" class="ind-section reveal">
+            <div class="ind-icon asp-icon asp-icon-ind"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="3" x2="12" y2="21"/><line x1="7" y1="21" x2="17" y2="21"/><line x1="2" y1="7" x2="22" y2="7"/><line x1="2" y1="7" x2="6" y2="15"/><line x1="10" y1="7" x2="6" y2="15"/><path d="M3 15 Q6 18.5 9 15"/><line x1="14" y1="7" x2="18" y2="15"/><line x1="22" y1="7" x2="18" y2="15"/><path d="M15 15 Q18 18.5 21 15"/></svg></div>
+            <span class="label" style="margin-bottom:0.4rem;">Government &amp; Nonprofit</span>
+            <h2 class="h-section" style="margin-bottom:1rem;">Mission-Driven. Community-Rooted.</h2>
+            <p class="body-lg" style="margin-bottom:1rem;">Government agencies and nonprofit organizations need production partners who understand the weight of public-facing communication — and who can deliver broadcast quality at budget-conscious price points. ASP Studios' MBE (Minority Business Enterprise) certification makes us an eligible diverse supplier for government and institutional procurement programs across Texas and nationally.</p>
+            <p class="body-lg" style="margin-bottom:1.4rem;">We produce public awareness campaigns, community impact documentaries, recruitment films, advocacy content, gala event coverage, and annual report video. For nonprofits in particular, we understand that the story has to do more work per dollar — and we have the storytelling discipline to make every frame count. A Latino-owned, Emmy-winning studio that started as a lean boutique: we know what it means to make impact without excess.</p>
+            <div class="ind-stat-row">
+              <div class="ind-stat"><div class="ind-stat-num">MBE</div><div class="ind-stat-label">Certified — Diverse Supplier</div></div>
+              <div class="ind-stat"><div class="ind-stat-num">Latino</div><div class="ind-stat-label">Owned &amp; Founded</div></div>
+            </div>
+            <div class="tag-row">
+              <span class="tag">Public Awareness</span><span class="tag">Impact Docs</span><span class="tag">Recruitment</span><span class="tag">Advocacy</span><span class="tag">Event Coverage</span><span class="tag">MBE Supplier</span>
+            </div>
+            <a href="contact.html" class="btn btn-primary">Start a Project →</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section style="background:var(--charcoal);padding:7rem 0;text-align:center;position:relative;overflow:hidden;">
+    <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(194,106,46,0.09) 0%,transparent 60%);pointer-events:none;"></div>
+    <div class="container" style="position:relative;z-index:1;"><div class="reveal">
+      <span class="label" style="margin-bottom:0.8rem;">Your Industry. Our Expertise.</span>
+      <h2 style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2rem,5vw,4rem);line-height:1.05;letter-spacing:-0.02em;color:#F2E9DA;margin-bottom:1rem;">Let's Build Something<br>That Lasts.</h2>
+      <p style="font-family:'Inter',sans-serif;font-size:1rem;color:rgba(242,233,218,0.55);max-width:440px;margin:0 auto 2.5rem;line-height:1.78;">Whatever your sector, ASP Studios brings Emmy-winning discipline and a story-first philosophy to every engagement.</p>
+      <div class="btn-group" style="justify-content:center;">
+        <a href="contact.html" class="btn btn-primary">Start a Project →</a>
+        <a href="services.html" class="btn btn-ghost">View Services</a>
+      </div>
+    </div></div>
+  </section>
+
+  <div id="footer-slot"></div>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/main.js"></script>
+  <script>
+    // Highlight active industry in side nav on scroll
+    const sections = document.querySelectorAll('.ind-section');
+    const navLinks = document.querySelectorAll('.ind-nav-link');
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          navLinks.forEach(l => l.classList.remove('active'));
+          const active = document.querySelector(`.ind-nav-link[href="#${e.target.id}"]`);
+          if (active) active.classList.add('active');
+        }
+      });
+    }, { rootMargin: '-30% 0px -60% 0px' });
+    sections.forEach(s => observer.observe(s));
+  </script>
+</body>
+</html>

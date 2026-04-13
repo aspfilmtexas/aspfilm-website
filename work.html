@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Work & Portfolio | ASP Studios Texas</title>
+  <meta name="description" content="Emmy-winning productions by Anaconda Street Productions — TV shows, documentaries, branded content, commercials, and corporate video." />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    .filter-bar { display:flex; flex-wrap:wrap; gap:0.4rem; padding:1rem 0; }
+    .filter-btn { font-family:'Inter',sans-serif; font-size:0.72rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; padding:0.55rem 1.1rem; border:1px solid transparent; background:transparent; color:var(--brown); cursor:pointer; transition:all 0.25s; }
+    .filter-btn:hover, .filter-btn.active-filter { background:var(--charcoal); color:var(--bg-section); border-color:var(--charcoal); }
+    .portfolio-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1rem; }
+    @media(max-width:900px){ .portfolio-grid{ grid-template-columns:repeat(2,1fr); } }
+    @media(max-width:540px){ .portfolio-grid{ grid-template-columns:1fr; } }
+  </style>
+</head>
+<body class="is-hero">
+  <div id="nav-slot"></div>
+
+  <!-- Page header -->
+  <header class="page-header">
+    <div class="page-header-overlay"></div><div class="page-header-grain"></div>
+    <div class="container page-header-content">
+      <span class="label">Our Portfolio</span>
+      <h1 class="h-page">Work</h1>
+      <p class="body-lg">Emmy-winning productions across every format. Broadcast television, branded content, corporate video, and music — all built to national standard.</p>
+    </div>
+  </header>
+
+  <!-- Filter bar -->
+  <div style="background:var(--bg-secondary);border-bottom:1px solid rgba(200,180,154,0.4);position:sticky;top:76px;z-index:50;">
+    <div class="container">
+      <div class="filter-bar">
+        <button class="filter-btn active-filter" data-filter="all">All</button>
+        <button class="filter-btn" data-filter="broadcast">Broadcast TV</button>
+        <button class="filter-btn" data-filter="branded">Branded Content</button>
+        <button class="filter-btn" data-filter="commercial">Commercial</button>
+        <button class="filter-btn" data-filter="corporate">Corporate</button>
+        <button class="filter-btn" data-filter="music">Music</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Portfolio grid -->
+  <section class="section-pad" style="background:var(--bg-primary);">
+    <div class="container">
+      <div class="portfolio-grid">
+
+        <!-- ─ REAL PROJECT 1 ─ Christmas on the Farm -->
+        <article class="portfolio-card reveal" data-category="broadcast">
+          <div class="media-placeholder" style="aspect-ratio:16/9;">
+            <span class="media-placeholder-icon asp-icon asp-icon-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="1"/><rect x="2" y="5" width="20" height="4" rx="1"/><line x1="6.5" y1="5" x2="5" y2="9"/><line x1="10.5" y1="5" x2="9" y2="9"/><line x1="14.5" y1="5" x2="13" y2="9"/><line x1="18.5" y1="5" x2="17" y2="9"/><line x1="2" y1="14" x2="22" y2="14"/></svg></span>
+            <p class="media-placeholder-label">Christmas on the Farm</p>
+            <p class="media-placeholder-spec">Replace with production still from Great American Family special</p>
+          </div>
+          <span class="portfolio-badge">Broadcast TV</span>
+          <span class="emmy-badge">★ Emmy</span>
+          <div class="portfolio-card-overlay">
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:1.2rem;">
+              <span class="portfolio-card-client">Great American Family Network</span>
+              <h3 class="portfolio-card-title">Christmas on the Farm with Jill Wagner &amp; Family</h3>
+            </div>
+          </div>
+          <div style="padding:1.2rem 1.4rem;background:var(--bg-section);border:1px solid rgba(200,180,154,0.3);border-top:none;">
+            <span style="font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:0.4rem;">Great American Family · 2024</span>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--charcoal);margin-bottom:0.5rem;">Christmas on the Farm with Jill Wagner &amp; Family</h3>
+            <p class="body-sm" style="margin-bottom:0.8rem;">National Christmas special showrun and directed by Tony Carrasco and Omar Lugones. Shot on location in Tellico Plains, Tennessee. Premiered December 23, 2024.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <span style="font-family:'Inter',sans-serif;font-size:0.62rem;color:var(--brown);background:var(--bg-secondary);border:1px solid rgba(200,180,154,0.4);padding:0.2rem 0.55rem;">Broadcast TV</span>
+              <span style="font-family:'Inter',sans-serif;font-size:0.62rem;color:var(--brown);background:var(--bg-secondary);border:1px solid rgba(200,180,154,0.4);padding:0.2rem 0.55rem;">Holiday Special</span>
+              <span style="font-family:'Inter',sans-serif;font-size:0.62rem;color:var(--brown);background:var(--bg-secondary);border:1px solid rgba(200,180,154,0.4);padding:0.2rem 0.55rem;">Showrun</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ─ REAL PROJECT 2 ─ Red Table Talk: The Estefans -->
+        <article class="portfolio-card reveal d1" data-category="broadcast">
+          <div class="media-placeholder" style="aspect-ratio:16/9;">
+            <span class="media-placeholder-icon asp-icon asp-icon-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="1"/><rect x="2" y="5" width="20" height="4" rx="1"/><line x1="6.5" y1="5" x2="5" y2="9"/><line x1="10.5" y1="5" x2="9" y2="9"/><line x1="14.5" y1="5" x2="13" y2="9"/><line x1="18.5" y1="5" x2="17" y2="9"/><line x1="2" y1="14" x2="22" y2="14"/></svg></span>
+            <p class="media-placeholder-label">Red Table Talk: The Estefans</p>
+            <p class="media-placeholder-spec">Replace with official production still or press image</p>
+          </div>
+          <span class="portfolio-badge">Broadcast TV</span>
+          <span class="emmy-badge">★ Emmy</span>
+          <div class="portfolio-card-overlay">
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:1.2rem;">
+              <span class="portfolio-card-client">Facebook Watch</span>
+              <h3 class="portfolio-card-title">Red Table Talk: The Estefans</h3>
+            </div>
+          </div>
+          <div style="padding:1.2rem 1.4rem;background:var(--bg-section);border:1px solid rgba(200,180,154,0.3);border-top:none;">
+            <span style="font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:0.4rem;">Facebook Watch · 2020–2021</span>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--charcoal);margin-bottom:0.5rem;">Red Table Talk: The Estefans</h3>
+            <p class="body-sm" style="margin-bottom:0.8rem;">Omar Lugones served as Co-Executive Producer on this breakout series featuring Gloria Estefan, Emily Estefan, and Lili Estefan exploring meaningful cultural conversations.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <span style="font-family:'Inter',sans-serif;font-size:0.62rem;color:var(--brown);background:var(--bg-secondary);border:1px solid rgba(200,180,154,0.4);padding:0.2rem 0.55rem;">Talk Show</span>
+              <span style="font-family:'Inter',sans-serif;font-size:0.62rem;color:var(--brown);background:var(--bg-secondary);border:1px solid rgba(200,180,154,0.4);padding:0.2rem 0.55rem;">Co-Executive Producer</span>
+              <span style="font-family:'Inter',sans-serif;font-size:0.62rem;color:var(--brown);background:var(--bg-secondary);border:1px solid rgba(200,180,154,0.4);padding:0.2rem 0.55rem;">Facebook Watch</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ─ REAL PROJECT 3 ─ Surgical Theater XR Commercial -->
+        <article class="portfolio-card reveal d2" data-category="commercial">
+          <div class="media-placeholder" style="aspect-ratio:16/9;">
+            <span class="media-placeholder-icon asp-icon asp-icon-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="1"/><rect x="2" y="5" width="20" height="4" rx="1"/><line x1="6.5" y1="5" x2="5" y2="9"/><line x1="10.5" y1="5" x2="9" y2="9"/><line x1="14.5" y1="5" x2="13" y2="9"/><line x1="18.5" y1="5" x2="17" y2="9"/><line x1="2" y1="14" x2="22" y2="14"/></svg></span>
+            <p class="media-placeholder-label">Surgical Theater — XR Commercial</p>
+            <p class="media-placeholder-spec">Replace with production still from XR/virtual production shoot</p>
+          </div>
+          <span class="portfolio-badge">Commercial</span>
+          <div class="portfolio-card-overlay">
+            <div style="position:absolute;bottom:0;left:0;right:0;padding:1.2rem;">
+              <span class="portfolio-card-client">Surgical Theater</span>
+              <h3 class="portfolio-card-title">eXperiential Reality (XR) Campaign</h3>
+            </div>
+          </div>
+          <div style="padding:1.2rem 1.4rem;background:var(--bg-section);border:1px solid rgba(200,180,154,0.3);border-top:none;">
+            <span style="font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:0.4rem;">Surgical Theater · Commercial</span>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--charcoal);margin-bottom:0.5rem;">XR Visualization Campaign</h3>
+            <p class="body-sm" style="margin-bottom:0.8rem;">Produced using ASP's in-house LG ProBeam laser projection stage — placing a physician inside a photorealistic XR environment for a national commercial campaign.</p>
+            <div style="display:flex;flex-wrap:wrap;gap:0.4rem;">
+              <span style="font-family:'Inter',sans-serif;font-size:0.62rem;color:var(--brown);background:var(--bg-secondary);border:1px solid rgba(200,180,154,0.4);padding:0.2rem 0.55rem;">Virtual Production</span>
+              <span style="font-family:'Inter',sans-serif;font-size:0.62rem;color:var(--brown);background:var(--bg-secondary);border:1px solid rgba(200,180,154,0.4);padding:0.2rem 0.55rem;">XR / Healthcare</span>
+              <span style="font-family:'Inter',sans-serif;font-size:0.62rem;color:var(--brown);background:var(--bg-secondary);border:1px solid rgba(200,180,154,0.4);padding:0.2rem 0.55rem;">Commercial</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- ─ PLACEHOLDER SLOTS — awaiting client-supplied Vimeo links & stills ─ -->
+        <article class="portfolio-card reveal d3" data-category="branded">
+          <div class="media-placeholder" style="aspect-ratio:16/9;">
+            <span class="media-placeholder-icon asp-icon asp-icon-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="1"/><rect x="2" y="5" width="20" height="4" rx="1"/><line x1="6.5" y1="5" x2="5" y2="9"/><line x1="10.5" y1="5" x2="9" y2="9"/><line x1="14.5" y1="5" x2="13" y2="9"/><line x1="18.5" y1="5" x2="17" y2="9"/><line x1="2" y1="14" x2="22" y2="14"/></svg></span>
+            <p class="media-placeholder-label">Branded Content Project</p>
+            <p class="media-placeholder-spec">Provide Vimeo video ID + production still from client</p>
+          </div>
+          <span class="portfolio-badge">Branded Content</span>
+          <div style="padding:1.2rem 1.4rem;background:var(--bg-section);border:1px solid rgba(200,180,154,0.3);border-top:none;">
+            <span style="font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:0.4rem;">⚠ REPLACEABLE — Client to supply</span>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--charcoal);margin-bottom:0.5rem;">Branded Content Project</h3>
+            <p class="body-sm">Replace with real project title, client name, description, and Vimeo embed from aspfilm.com portfolio.</p>
+          </div>
+        </article>
+
+        <article class="portfolio-card reveal d4" data-category="corporate">
+          <div class="media-placeholder" style="aspect-ratio:16/9;">
+            <span class="media-placeholder-icon asp-icon asp-icon-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="1"/><rect x="2" y="5" width="20" height="4" rx="1"/><line x1="6.5" y1="5" x2="5" y2="9"/><line x1="10.5" y1="5" x2="9" y2="9"/><line x1="14.5" y1="5" x2="13" y2="9"/><line x1="18.5" y1="5" x2="17" y2="9"/><line x1="2" y1="14" x2="22" y2="14"/></svg></span>
+            <p class="media-placeholder-label">Corporate Video Project</p>
+            <p class="media-placeholder-spec">Provide Vimeo video ID + production still from client</p>
+          </div>
+          <span class="portfolio-badge">Corporate</span>
+          <div style="padding:1.2rem 1.4rem;background:var(--bg-section);border:1px solid rgba(200,180,154,0.3);border-top:none;">
+            <span style="font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:0.4rem;">⚠ REPLACEABLE — Client to supply</span>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--charcoal);margin-bottom:0.5rem;">Corporate Video Project</h3>
+            <p class="body-sm">Replace with real project from aspfilm.com — title, client, description, and Vimeo embed.</p>
+          </div>
+        </article>
+
+        <article class="portfolio-card reveal d5" data-category="music">
+          <div class="media-placeholder" style="aspect-ratio:16/9;">
+            <span class="media-placeholder-icon asp-icon asp-icon-placeholder"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="9" width="20" height="12" rx="1"/><rect x="2" y="5" width="20" height="4" rx="1"/><line x1="6.5" y1="5" x2="5" y2="9"/><line x1="10.5" y1="5" x2="9" y2="9"/><line x1="14.5" y1="5" x2="13" y2="9"/><line x1="18.5" y1="5" x2="17" y2="9"/><line x1="2" y1="14" x2="22" y2="14"/></svg></span>
+            <p class="media-placeholder-label">Music Content Project</p>
+            <p class="media-placeholder-spec">Provide Vimeo video ID + production still from client</p>
+          </div>
+          <span class="portfolio-badge">Music</span>
+          <div style="padding:1.2rem 1.4rem;background:var(--bg-section);border:1px solid rgba(200,180,154,0.3);border-top:none;">
+            <span style="font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:600;letter-spacing:0.15em;text-transform:uppercase;color:var(--orange);display:block;margin-bottom:0.4rem;">⚠ REPLACEABLE — Client to supply</span>
+            <h3 style="font-family:'Playfair Display',serif;font-size:1rem;font-weight:700;color:var(--charcoal);margin-bottom:0.5rem;">Music Content Project</h3>
+            <p class="body-sm">Replace with real music video or EPK project from aspfilm.com Vimeo channel.</p>
+          </div>
+        </article>
+
+      </div>
+
+      <!-- How to add real projects note -->
+      <div class="reveal" style="background:rgba(194,106,46,0.06);border:1px dashed rgba(194,106,46,0.35);padding:1.5rem 2rem;margin-top:2.5rem;border-radius:0;">
+        <p style="font-family:'Inter',sans-serif;font-size:0.78rem;font-weight:600;color:var(--orange);margin-bottom:0.4rem;">ℹ HOW TO ADD REAL PROJECTS</p>
+        <p class="body-sm">For each project from <strong>vimeo.com/anacondastreet</strong>, replace the <code>.media-placeholder</code> div with a Vimeo embed and update the title, client, and description. Each project only needs: Vimeo video ID, one production still (16:9), client name, project title, short description, and category tag.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section-pad" style="background:var(--bg-secondary);text-align:center;">
+    <div class="container"><div class="reveal">
+      <span class="label" style="margin-bottom:0.8rem;">Ready to Create?</span>
+      <h2 class="h-section" style="margin-bottom:1rem;">Let's Build Something Great</h2>
+      <p class="body-lg" style="max-width:480px;margin:0 auto 2rem;">Your project could be our next case study. Contact us to discuss what Emmy-winning production can do for your brand.</p>
+      <a href="contact.html" class="btn btn-primary">Start a Project →</a>
+    </div></div>
+  </section>
+
+  <div id="footer-slot"></div>
+  <script src="assets/js/components.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

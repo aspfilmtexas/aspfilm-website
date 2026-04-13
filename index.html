@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ASP Studios Texas — Emmy Award-Winning Production</title>
+  <meta name="description" content="Anaconda Street Productions (ASP Studios) — Emmy Award-winning production studio serving Texas. TV shows, documentaries, corporate video, branded content, and commercials from Dallas–Fort Worth." />
+  <link rel="stylesheet" href="assets/css/main.css" />
+  <style>
+    /* ── Single-page layout ──────────────────────────────────── */
+    section[id] { scroll-margin-top: calc(var(--nav-height) + 2rem); }
+
+    /* Tight, professional section rhythm */
+    .sp    { padding: 7rem 0; }
+    .sp-md { padding: 5.5rem 0; }
+    .sp-sm { padding: 3.5rem 0; }
+
+    /* ══════════════════════════════════════════════════════════
+       FILM REEL — CLEAN RESET
+       ══════════════════════════════════════════════════════════ */
+
+    .film-section {
+      background: #d4c4a8;
+      padding: 0;
+      position: relative;
+      overflow: hidden;
+      box-shadow: none;
+    }
+    .film-section::before,
+    .film-section::after { display: none; }
+
+    /* ── Top perf band — center gap + label ─────────────────── */
+    .film-perf-top { position: relative; }
+    .film-perf-top::before { display: none; }
+    .film-perf-top::after  { display: none; }
+
+    .film-perf-label {
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem; font-weight: 700;
+      letter-spacing: 0.22em; text-transform: uppercase;
+      color: rgba(52,32,16,0.78);
+      white-space: nowrap;
+      pointer-events: none;
+      line-height: 1;
+    }
+
+    /* ── Film strip wrapper ───────────────────────────────────── */
+    .film-strip { width: 100%; position: relative; }
+    .film-strip::before,
+    .film-strip::after {
+      content: ''; position: absolute;
+      top: 0; bottom: 0; width: 140px;
+      z-index: 6; pointer-events: none;
+    }
+    .film-strip::before { left:  0; background: linear-gradient(to right, #d4c4a8 10%, transparent); }
+    .film-strip::after  { right: 0; background: linear-gradient(to left,  #d4c4a8 10%, transparent); }
+
+    /* ── Perforation bands ───────────────────────────────────── */
+    .film-perf {
+      height: 26px;
+      background: #D8C9AB;
+      position: relative;
+      overflow: hidden;
+    }
+    .film-perf::before { display: none; }
+    .film-perf::after { display: none; }
+
+    /* ── Scrolling gate ──────────────────────────────────────── */
+    .film-gate {
+      background: #dfd0b4;
+      overflow: hidden;
+      padding: 0;
+      position: relative;
+      cursor: grab;
+      user-select: none;
+    }
+    .film-gate.is-dragging { cursor: grabbing; }
+    .film-gate::before { display: none; }
+    .film-gate::after  { display: none; }
+
+    /* ── Cinematic lighting overlays ─────────────────────────── */
+    .film-light-sweep {
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 600px;
+      transform: translateX(-700px);
+      pointer-events: none; z-index: 5;
+      background: linear-gradient(to right,
+        transparent 0%,
+        rgba(255,248,220,0.10) 14%,
+        rgba(255,244,206,0.42) 36%,
+        rgba(255,251,232,0.66) 50%,
+        rgba(255,244,206,0.42) 64%,
+        rgba(255,248,220,0.10) 86%,
+        transparent 100%
+      );
+      mix-blend-mode: screen;
+      filter: blur(9px);
+      will-change: transform;
+    }
+    .film-shimmer {
+      position: absolute;
+      top: 0; bottom: 0; left: 0;
+      width: 300px;
+      transform: translateX(40%);
+      pointer-events: none; z-index: 4;
+      background: linear-gradient(to right,
+        transparent 0%,
+        rgba(255,243,206,0.10) 25%,
+        rgba(255,247,216,0.26) 50%,
+        rgba(255,243,206,0.10) 75%,
+        transparent 100%
+      );
+      mix-blend-mode: soft-light;
+      filter: blur(20px);
+      will-change: transform;
+    }
+
+    /* ── Rolling track ───────────────────────────────────────── */
+    .film-roll { display: flex; width: max-content; will-change: transform; }
+
+    /* ── Individual film frame ───────────────────────────────── */
+    .film-frame {
+      min-width: 200px; height: 108px;
+      background: #dfd0b4;
+      border-right: 1px solid rgba(107,90,69,0.12);
+      display: flex; align-items: center; justify-content: center;
+      padding: 0 1.8rem; position: relative; cursor: default;
+      transition: background 0.35s ease;
+    }
+    .film-frame::before { display: none; }
+    .film-frame::after  { display: none; }
+    .film-frame:hover   { background: rgba(194,106,46,0.06); }
+    .film-frame:hover img,
+    .film-frame:hover span {
+      transform: scale(1.03);
+      filter: brightness(0) drop-shadow(0 2px 6px rgba(0,0,0,0.12));
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), filter 0.4s ease;
+    }
+    .film-frame img, .film-frame span {
+      transition: transform 0.4s cubic-bezier(0.22,1,0.36,1), filter 0.4s ease;
+    }
+    .film-frame-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.0rem; font-weight: 700;
+      letter-spacing: 0.04em;
+      color: rgba(107,90,69,0.50);
+      text-align: center; line-height: 1.4;
+      transition: color 0.35s; pointer-events: none;
+    }
+    .film-frame:hover .film-frame-name { color: rgba(31,31,31,0.82); }
+    .film-frame--wide { min-width: 240px; }
+
+    .film-marker { display: none; }
+    .film-dissolve-top, .film-dissolve { display: none; }
+
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0px); }
+      50%       { transform: translateY(-2px); }
+    }
+
+    /* ── Logo sizing ─────────────────────────────────────────── */
+    .film-frame img {
+      display: block;
+      margin: 0 auto;
+      height: auto; width: auto;
+      max-height: 66px;
+      max-width: 185px;
+      object-fit: contain;
+      filter: brightness(0);
+      opacity: 0.62;
+    }
+    .film-logo-nbc {
+      max-height: 46px !important;
+      max-width: 212px !important;
+    }
+
+    .film-frame img { animation: logoFloat 5s ease-in-out infinite; }
+    .film-frame:nth-child(3n)   img { animation-delay: -1.2s; }
+    .film-frame:nth-child(5n)   img { animation-delay: -2.8s; }
+    .film-frame:nth-child(7n)   img { animation-delay: -0.6s; }
+
+    /* Why section two-col */
+    .why-grid { display:grid; grid-template-columns:1fr 1fr; gap:4rem; align-items:center; }
+    .why-pillars { display:grid; grid-template-columns:1fr 1fr; gap:1.6rem; margin-top:3rem; }
+    .why-pillar { padding:1.8rem; background:rgba(194,106,46,0.05); border:1px solid rgba(194,106,46,0.18); }
+    .why-pillar-val { font-family:'Playfair Display',serif; font-size:1.6rem; font-weight:800; color:var(--orange); line-height:1; margin-bottom:0.3rem; }
+    .why-pillar-lbl { font-family:'Inter',sans-serif; font-size:0.62rem; font-weight:600; letter-spacing:0.1em; text-transform:uppercase; color:var(--brown); }
+
+    /* Services grid */
+    .svc-grid-6 { display:grid; grid-template-columns:repeat(3,1fr); gap:1.6rem; }
+    /* Compact overrides — keep info, kill the bulk */
+    #services { padding: 4.5rem 0; }
+    #services .card-pad { padding: 1.4rem 1.5rem; }
+    #services .svc-grid-6 { gap: 1rem; }
+    #services .reveal[style*="margin-bottom:3rem"] { margin-bottom: 1.8rem !important; }
+    .svc-icon { display:flex; align-items:center; justify-content:center; width:38px; height:38px; border-radius:8px; background:rgba(194,106,46,0.12); margin-bottom:0.85rem; flex-shrink:0; }
+    .svc-icon svg { width:20px; height:20px; stroke:var(--orange); fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+
+    /* Work grid */
+    .work-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2rem; }
+    .work-card { background:var(--bg-section); border:1px solid rgba(200,180,154,0.35); overflow:hidden; }
+    .work-card-meta { padding:1.8rem; }
+    .work-card-cat { font-family:'Inter',sans-serif; font-size:0.6rem; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:var(--orange); margin-bottom:0.5rem; display:block; }
+    .work-card-title { font-family:'Playfair Display',serif; font-size:1.05rem; font-weight:700; color:var(--charcoal); margin-bottom:0.4rem; line-height:1.2; }
+    .work-card-sub { font-family:'Inter',sans-serif; font-size:0.75rem; color:var(--brown); }
+
+    /* Industries grid */
+    .ind-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:1px; background:rgba(200,180,154,0.25); }
+    .ind-cell { background:var(--bg-section); padding:2rem 1.8rem; display:flex; flex-direction:column; gap:0.8rem; }
+    .ind-cell-icon { width:44px; height:44px; display:flex; align-items:center; justify-content:center; color:var(--orange); }
+    .ind-cell-icon svg { width:28px; height:28px; }
+    .ind-cell-title { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--charcoal); }
+    .ind-cell-desc { font-family:'Inter',sans-serif; font-size:0.8rem; color:var(--brown); line-height:1.65; }
+
+    /* Stats row */
+    .stats-row { display:grid; grid-template-columns:repeat(4,1fr); gap:4rem; }
+    .stat-block { text-align:center; }
+    .stat-val-lg { font-family:'Playfair Display',serif; font-size:clamp(2.5rem,5vw,4.5rem); font-weight:900; color:var(--orange); line-height:1; }
+    .stat-lbl-lg { font-family:'Inter',sans-serif; font-size:0.65rem; font-weight:600; letter-spacing:0.15em; text-transform:uppercase; color:var(--brown); margin-top:0.6rem; }
+    .stat-sub-lg { font-family:'Inter',sans-serif; font-size:0.72rem; color:var(--brown-light); margin-top:0.3rem; }
+
+    /* Texas stats section — dark background overrides */
+    #texas .stat-lbl-lg { color: rgba(242,233,218,0.65); }
+    #texas .stat-sub-lg { color: rgba(242,233,218,0.42); }
+    #texas .stats-row { border-top: 1px solid rgba(242,233,218,0.1); padding-top: 3rem; }
+
+    /* Process */
+    .process-cols { display:grid; grid-template-columns:repeat(3,1fr); gap:1.2rem; background:none; margin-top:3rem; }
+    .process-col { background:var(--bg-section); border:none; padding:1.8rem 1.6rem; text-align:center; }
+    .process-num { display:none; }
+    .process-title { font-family:'Playfair Display',serif; font-size:1.15rem; font-weight:700; color:var(--charcoal); margin-bottom:0.75rem; }
+    .process-desc { font-family:'Inter',sans-serif; font-size:0.83rem; color:var(--brown); line-height:1.75; }
+    .process-icon { width:60px; height:60px; display:flex; align-items:center; justify-content:center; color:var(--orange); margin:0 auto 1.1rem; }
+    .process-icon svg { width:42px; height:42px; }
+
+    /* About two-col */
+    .about-grid { display:grid; grid-template-columns:1fr 1.2fr; gap:4.5rem; align-items:center; }
+    .founder-pair { display:grid; grid-template-columns:1fr 1fr; gap:1.4rem; margin-top:3.5rem; }
+    .founder-card { padding:1.6rem; border:2px solid rgba(194,106,46,0.55); background:var(--bg-primary); }
+    .founder-name { font-family:'Playfair Display',serif; font-size:1rem; font-weight:700; color:var(--charcoal); margin-bottom:0.2rem; }
+    .founder-role { font-family:'Inter',sans-serif; font-size:0.6rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--orange); margin-bottom:0.8rem; }
+    .founder-bio { font-family:'Inter',sans-serif; font-size:0.78rem; color:var(--brown); line-height:1.65; }
+
+    /* Contact two-col */
+    .contact-grid { display:grid; grid-template-columns:1fr 1.6fr; gap:4.5rem; align-items:start; }
+    .contact-info-item { display:flex; gap:0.9rem; align-items:flex-start; margin-bottom:1.6rem; }
+    .contact-info-icon { width:2.2rem; height:2.2rem; background:rgba(194,106,46,0.08); border:1px solid rgba(194,106,46,0.22); display:flex; align-items:center; justify-content:center; flex-shrink:0; color:var(--orange); margin-top:0.1rem; }
+    .contact-info-label { font-family:'Inter',sans-serif; font-size:0.6rem; font-weight:600; letter-spacing:0.14em; text-transform:uppercase; color:var(--brown); margin-bottom:0.25rem; }
+    .contact-info-val { font-family:'Inter',sans-serif; font-size:0.9rem; font-weight:500; color:var(--charcoal); }
+
+    /* ── Brands / Client Roster ─────────────────────────────── */
+    .brands-section {
+      background: var(--bg-primary);
+      padding: 5.5rem 0 4.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .brands-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255,245,225,0.18) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .brands-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(1.9rem, 3.5vw, 2.8rem);
+      font-weight: 800;
+      color: #0A0A0A;
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+      margin: 0;
+    }
+    .brands-title em { font-style: italic; color: #B55A1E; }
+
+    /* Showcase grid — no borders, pure spacing */
+    .brands-showcase {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      margin-top: 3.5rem;
+    }
+    .brand-cell {
+      padding: 2.2rem 1.8rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      /* row separator only — no column lines */
+      border-bottom: 1px solid rgba(107,90,69,0.10);
+    }
+    .brand-cell:nth-child(n+13) { border-bottom: none; }  /* last row */
+
+    .brand-name {
+      display: block;
+      text-align: center;
+      line-height: 1.3;
+      color: rgba(31,31,31,0.52);
+      opacity: 1;
+      transform: translateY(0);
+      transition: color 0.35s ease, transform 0.35s cubic-bezier(0.22,1,0.36,1), opacity 0.35s ease;
+      cursor: default;
+    }
+    .brand-cell:hover .brand-name {
+      color: rgba(31,31,31,0.92);
+      transform: scale(1.05);
+    }
+
+    /* ── Brand logo images ─────────────────────────────── */
+    .brand-logo {
+      display: block;
+      max-width: 130px;
+      max-height: 56px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      /* multiply blend: white backgrounds vanish against the warm beige */
+      mix-blend-mode: multiply;
+      filter: grayscale(1) opacity(0.65) brightness(0.85);
+      transition: filter 0.4s ease, transform 0.4s cubic-bezier(0.22,1,0.36,1);
+    }
+    .brand-cell:hover .brand-logo {
+      filter: grayscale(0) opacity(1);
+      transform: scale(1.06);
+    }
+    /* Fallback text shown only when img errors */
+    .brand-name-fallback { display: none; }
+
+    /* Logos that sit on a dark background — wrap in a dark pill so they
+       read on the warm beige section instead of multiplying into nothing */
+    .brand-logo-dark {
+      mix-blend-mode: normal;
+      background: rgba(18,18,18,0.82);
+      border-radius: 6px;
+      padding: 8px 14px;
+      max-height: 52px;
+      max-width: 120px;
+    }
+
+    /* Per-brand typographic identities */
+    .bn-appletv   { font-family:'Inter',sans-serif; font-weight:300; font-size:1.3rem; letter-spacing:0.08em; text-transform:lowercase; }
+    .bn-canon     { font-family:'Inter',sans-serif; font-weight:800; font-size:1.45rem; letter-spacing:0.06em; text-transform:uppercase; }
+    .bn-mtndew    { font-family:'Inter',sans-serif; font-weight:900; font-size:1.05rem; letter-spacing:0.22em; text-transform:uppercase; }
+    .bn-jackd     { font-family:'Playfair Display',serif; font-weight:700; font-size:0.88rem; letter-spacing:0.06em; font-style:italic; }
+    .bn-fortune   { font-family:'Playfair Display',serif; font-weight:900; font-size:1.5rem; font-style:italic; letter-spacing:-0.01em; }
+    .bn-hardrock  { font-family:'Inter',sans-serif; font-weight:900; font-size:0.88rem; letter-spacing:0.18em; text-transform:uppercase; }
+    .bn-1800      { font-family:'Playfair Display',serif; font-weight:700; font-size:1.25rem; letter-spacing:0.04em; }
+    .bn-planeth   { font-family:'Inter',sans-serif; font-weight:700; font-size:0.8rem; letter-spacing:0.14em; text-transform:uppercase; }
+    .bn-gaf       { font-family:'Playfair Display',serif; font-weight:700; font-size:0.95rem; letter-spacing:0.02em; }
+    .bn-spectrum  { font-family:'Inter',sans-serif; font-weight:600; font-size:0.9rem; letter-spacing:0.12em; text-transform:uppercase; }
+    .bn-lucky     { font-family:'Playfair Display',serif; font-weight:900; font-size:1.1rem; font-style:italic; letter-spacing:0.04em; }
+    .bn-terex     { font-family:'Inter',sans-serif; font-weight:900; font-size:1.6rem; letter-spacing:0.24em; text-transform:uppercase; }
+    .bn-extratv   { font-family:'Playfair Display',serif; font-weight:800; font-size:1.3rem; font-style:italic; }
+    .bn-metro     { font-family:'Inter',sans-serif; font-weight:700; font-size:1.0rem; letter-spacing:0.1em; text-transform:uppercase; }
+    .bn-vmc       { font-family:'Inter',sans-serif; font-weight:300; font-size:0.82rem; letter-spacing:0.18em; text-transform:uppercase; font-style:italic; }
+    .bn-longo     { font-family:'Inter',sans-serif; font-weight:600; font-size:0.95rem; letter-spacing:0.1em; text-transform:uppercase; }
+
+    /* Staggered entrance animation */
+    .brand-cell {
+      opacity: 0;
+      transform: translateY(14px);
+      transition: opacity 0.5s ease, transform 0.5s cubic-bezier(0.22,1,0.36,1), border-color 0.3s;
+    }
+    .brand-cell.in-view { opacity: 1; transform: translateY(0); }
+
+    .brands-more {
+      font-family: 'Inter', sans-serif;
+      font-size: 0.62rem;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: rgba(107,90,69,0.32);
+      text-align: center;
+      margin-top: 2.2rem;
+    }
+
+    @media(max-width:640px) {
+      .brands-showcase { grid-template-columns: repeat(2,1fr); }
+      .brand-cell:nth-child(n+13) { border-bottom: 1px solid rgba(107,90,69,0.10); }
+      .brand-cell:nth-child(n+15) { border-bottom: none; }
+    }
+
+    /* ── Responsive ──────────────────────────────────────────── */
+    @media(max-width:960px) {
+      .why-grid, .about-grid, .contact-grid { grid-template-columns:1fr; gap:4rem; }
+      .svc-grid-6 { grid-template-columns:repeat(2,1fr); }
+      .work-grid { grid-template-columns:1fr 1fr; gap:1.6rem; }
+      .ind-grid { grid-template-columns:repeat(2,1fr); }
+      .stats-row { grid-template-columns:repeat(2,1fr); gap:3rem; }
+      .process-cols { grid-template-columns:1fr; }
+      .founder-pair { grid-template-columns:1fr; }
+    }
+    @media(max-width:640px) {
+      .sp    { padding: 4.5rem 0; }
+      .sp-md { padding: 3.5rem 0; }
+      .sp-sm { padding: 2rem 0; }
+      .svc-grid-6 { grid-template-columns:1fr; }
+      .work-grid { grid-template-columns:1fr; gap:2rem; }
+      .why-pillars { grid-template-columns:1fr 1fr; }
+      .ind-grid { grid-template-columns:1fr; }
+      .stats-row { grid-template-columns:repeat(2,1fr); gap:2rem; }
+
+      /* ── Hero ─────────────────────────────────────────────── */
+      /* Remove hard min so logo never overflows small screens */
+      #hero .container img {
+        width: clamp(200px, 80vw, 400px) !important;
+        transform: translateY(10px) !important; /* drop the X offset */
+      }
+      #hero .container { padding-bottom: 2rem; }
+      .btn-group { justify-content: center; gap: 0.6rem; }
+      .btn-group .btn { font-size: 0.72rem; padding: 0.7rem 1.4rem; }
+
+      /* ── Work CTA ─────────────────────────────────────────── */
+      #work-cta { padding: 5rem 0; }
+      .wcta-headline { font-size: clamp(1.8rem, 8vw, 2.6rem); }
+
+      /* ── Film reel ────────────────────────────────────────── */
+      .film-frame { min-width: 160px; height: 90px; padding: 0 1.2rem; }
+      .film-frame--wide { min-width: 185px; }
+      .film-perf { height: 20px; }
+      .film-perf-label { font-size: 0.5rem; letter-spacing: 0.18em; }
+
+      /* ── Brands ───────────────────────────────────────────── */
+      .brand-cell { padding: 1.5rem 1rem; }
+      .brands-title { font-size: clamp(1.6rem, 7vw, 2.4rem); }
+
+      /* ── Texas stats ──────────────────────────────────────── */
+      #texas { padding: 3.5rem 0; }
+      .stat-val-lg { font-size: clamp(2rem, 10vw, 3.5rem); }
+
+      /* ── Services ─────────────────────────────────────────── */
+      .svc-icon { width: 32px; height: 32px; margin-bottom: 0.6rem; }
+
+      /* ── Why Texas heading ────────────────────────────────── */
+      #texas h2 { font-size: clamp(2.8rem, 12vw, 5rem) !important; }
+
+      /* ── About / founders ─────────────────────────────────── */
+      .about-grid { gap: 2.5rem; }
+      .founder-pair { gap: 1rem; margin-top: 2rem; }
+
+      /* ── Contact ──────────────────────────────────────────── */
+      .contact-grid { gap: 2.5rem; }
+    }
+
+    /* Very small phones (≤ 390px) */
+    @media(max-width:390px) {
+      #hero .container img {
+        width: 88vw !important;
+        transform: none !important;
+      }
+      .stats-row { gap: 1.5rem; }
+      .stat-val-lg { font-size: clamp(1.8rem, 9vw, 2.8rem); }
+      .brand-cell { padding: 1.2rem 0.7rem; }
+      #texas h2 { font-size: 2.6rem !important; }
+    }
+  </style>
+</head>
+<body class="is-hero">
+<div id="nav-slot"></div>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 1 — HERO
+════════════════════════════════════════════════════════════ -->
+<section id="hero" style="position:relative;min-height:100vh;display:flex;align-items:center;justify-content:center;background:var(--charcoal);overflow:hidden;">
+  <!-- Background -->
+  <div style="position:absolute;inset:0;background:linear-gradient(160deg,rgba(31,31,31,0.98) 0%,rgba(50,35,22,0.9) 100%);z-index:1;"></div>
+  <div style="position:absolute;inset:0;opacity:0.03;background-image:url('data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%224%22 height=%224%22><rect width=%224%22 height=%224%22 fill=%22%23fff%22 opacity=%22.5%22/><rect width=%221%22 height=%221%22 fill=%22%23fff%22/></svg>');z-index:1;"></div>
+  <!-- Video placeholder — replace src with real reel -->
+  <!-- <video autoplay muted loop playsinline style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0.18;z-index:0;"><source src="assets/video/reel.mp4" type="video/mp4"></video> -->
+
+  <div class="container" style="position:relative;z-index:2;text-align:center;padding-top:var(--nav-height);padding-bottom:3.5rem;">
+    <!-- Emmy badge -->
+    <div class="anim-fade a-d1" style="display:inline-flex;align-items:center;gap:0.6rem;border:1px solid rgba(194,106,46,0.4);padding:0.5rem 1.2rem;margin-bottom:0;">
+      <span style="color:var(--orange);font-size:0.85rem;">★</span>
+      <span style="font-family:'Inter',sans-serif;font-size:0.6rem;font-weight:600;letter-spacing:0.22em;text-transform:uppercase;color:rgba(242,233,218,0.65);">Emmy Award — Winning Production</span>
+      <span style="color:var(--orange);font-size:0.85rem;">★</span>
+    </div>
+
+    <!-- Logo — surrounding layout only, img tag untouched -->
+    <div class="anim-fade a-d2" style="margin-top:calc(-1 * clamp(51px,8.2vw,120px));margin-bottom:calc(-1 * clamp(69px,9.2vw,132px));display:flex;justify-content:center;">
+      <img src="assets/images/asp-logo.png"
+           alt="Anaconda Street Productions"
+           style="width:clamp(300px,41vw,575px);height:auto;display:block;transform:translateX(-6.3%) translateY(17px);">
+    </div>
+
+    <p class="anim-fade a-d3" style="font-family:'Inter',sans-serif;font-size:clamp(0.95rem,2vw,1.2rem);color:rgba(242,233,218,0.45);font-weight:300;margin-bottom:1.4rem;letter-spacing:0.06em;">Emmy-Winning Production &nbsp;·&nbsp; Now Serving Texas</p>
+
+    <div class="btn-group anim-fade a-d4" style="justify-content:center;">
+      <a href="#work-cta" class="btn btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem;"><svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="none" aria-hidden="true"><polygon points="5 3 19 12 5 21 5 3"/></svg> View Our Work</a>
+      <a href="#contact" class="btn btn-ghost">Start a Project →</a>
+    </div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="anim-fade a-d5" style="position:absolute;bottom:2.5rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:0.5rem;z-index:2;">
+    <span style="font-family:'Inter',sans-serif;font-size:0.58rem;letter-spacing:0.24em;text-transform:uppercase;color:rgba(242,233,218,0.22);">Scroll</span>
+    <span style="color:rgba(242,233,218,0.22);animation:bob 1.8s ease-in-out infinite;display:flex;">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+    </span>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 2 — FILM REEL / TRUST
+════════════════════════════════════════════════════════════ -->
+<section id="trust" class="film-section">
+  <div class="film-dissolve-top" aria-hidden="true"></div>
+
+  <div class="film-strip" aria-label="Client and network reel">
+
+    <!-- TOP SPROCKET PERFORATIONS — label centered, holes on sides -->
+    <div class="film-perf film-perf-top">
+      <span class="film-perf-label">Produced For &amp; Aired On</span>
+    </div>
+
+    <!-- SCROLLING GATE -->
+    <div class="film-gate">
+      <!-- Cinematic lighting overlays — pointer-events:none, never touch reel content -->
+      <div class="film-light-sweep" aria-hidden="true"></div>
+      <div class="film-shimmer"     aria-hidden="true"></div>
+
+      <div class="film-roll" id="filmRoll">
+
+        <!-- ── FRAME SET A ─────────────────────────────────── -->
+
+        <!-- Great American Family -->
+        <div class="film-frame film-frame--wide">
+          <img src="assets/logos/great-american-family-logo.svg" alt="Great American Family">
+        </div>
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- Facebook Watch -->
+        <div class="film-frame">
+          <img src="assets/logos/facebook-watch-logo.svg" alt="Facebook Watch">
+        </div>
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- NBC -->
+        <div class="film-frame">
+          <img src="assets/logos/nbc-logo.png" alt="NBC" class="film-logo-nbc">
+        </div>
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- Extra TV -->
+        <div class="film-frame">
+          <img src="assets/logos/extra-tv-logo.png" alt="Extra TV">
+        </div>
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- Telemundo -->
+        <div class="film-frame">
+          <img src="assets/logos/telemundo-logo.webp" alt="Telemundo">
+        </div>
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- Celebrity Justice -->
+        <div class="film-frame film-frame--wide">
+          <span style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;letter-spacing:0.04em;color:rgba(20,16,10,0.72);text-align:center;line-height:1.3;">Celebrity<br>Justice</span>
+        </div>
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- Deco Drive -->
+        <div class="film-frame">
+          <span style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;letter-spacing:0.04em;color:rgba(20,16,10,0.72);text-align:center;line-height:1.3;">Deco Drive</span>
+        </div>
+
+        <!-- ── FRAME SET B — duplicate for seamless loop ──── -->
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- Great American Family -->
+        <div class="film-frame film-frame--wide">
+          <img src="assets/logos/great-american-family-logo.svg" alt="Great American Family">
+        </div>
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- Facebook Watch -->
+        <div class="film-frame">
+          <img src="assets/logos/facebook-watch-logo.svg" alt="Facebook Watch">
+        </div>
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- NBC -->
+        <div class="film-frame">
+          <img src="assets/logos/nbc-logo.png" alt="NBC" class="film-logo-nbc">
+        </div>
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- Extra TV -->
+        <div class="film-frame">
+          <img src="assets/logos/extra-tv-logo.png" alt="Extra TV">
+        </div>
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- Telemundo -->
+        <div class="film-frame">
+          <img src="assets/logos/telemundo-logo.webp" alt="Telemundo">
+        </div>
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- Celebrity Justice -->
+        <div class="film-frame film-frame--wide">
+          <span style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;letter-spacing:0.04em;color:rgba(20,16,10,0.72);text-align:center;line-height:1.3;">Celebrity<br>Justice</span>
+        </div>
+        <div class="film-marker" aria-hidden="true"></div>
+
+        <!-- Deco Drive -->
+        <div class="film-frame">
+          <span style="font-family:'Playfair Display',serif;font-size:1.15rem;font-weight:700;letter-spacing:0.04em;color:rgba(20,16,10,0.72);text-align:center;line-height:1.3;">Deco Drive</span>
+        </div>
+
+      </div><!-- /film-roll -->
+    </div><!-- /film-gate -->
+
+    <!-- BOTTOM SPROCKET PERFORATIONS -->
+    <div class="film-perf" aria-hidden="true"></div>
+
+  </div><!-- /film-strip -->
+
+  <!-- Dissolve into next section -->
+  <div class="film-dissolve" aria-hidden="true"></div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 3 — WHY ASP
+════════════════════════════════════════════════════════════ -->
+<section id="why" class="sp" style="background:var(--bg-primary);">
+  <div class="container">
+    <div class="why-grid">
+      <div class="reveal-left">
+        <div class="divider"></div>
+        <span class="label" style="margin-bottom:0.8rem;">Our Story</span>
+        <h2 class="h-section" style="margin-bottom:1.6rem;">17 Years.<br>Emmy-Winning.<br>Now in Texas.</h2>
+        <p style="font-family:'Inter',sans-serif;font-size:1rem;color:var(--brown);line-height:1.8;margin-bottom:1rem;">Tony Carrasco and Omar Lugones founded Anaconda Street Productions in 2007 after years at the highest levels of broadcast television: <em>Extra</em>, NBC, Telemundo, Celebrity Justice. Emmy Awards followed. National specials followed. Now Texas.</p>
+        <p style="font-family:'Inter',sans-serif;font-size:1rem;color:var(--brown);line-height:1.8;">ASP brings broadcast-grade craft and a story-first philosophy to every project, from Fortune 500 brand campaigns to national Christmas specials. Same standard. Every client.</p>
+      </div>
+      <div class="reveal-right d2">
+        <div class="why-pillars">
+          <div class="why-pillar">
+            <div class="why-pillar-val">Emmy</div>
+            <div class="why-pillar-lbl">Award-Winning</div>
+          </div>
+          <div class="why-pillar">
+            <div class="why-pillar-val">17+</div>
+            <div class="why-pillar-lbl">Years in Broadcast</div>
+          </div>
+          <div class="why-pillar">
+            <div class="why-pillar-val">In-House</div>
+            <div class="why-pillar-lbl">Full Pipeline</div>
+          </div>
+          <div class="why-pillar">
+            <div class="why-pillar-val">MBE</div>
+            <div class="why-pillar-lbl">Certified Supplier</div>
+          </div>
+        </div>
+        <p style="font-family:'Inter',sans-serif;font-size:0.72rem;color:var(--brown);line-height:1.7;margin-top:1.6rem;padding-left:0.1rem;">2,500 sq ft studio stage · 10 Avid edit bays · Virtual production (LG ProBeam XR) · Complete in-house pipeline from concept through delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 4 — SERVICES
+════════════════════════════════════════════════════════════ -->
+<section id="services" class="sp" style="background:var(--bg-secondary);">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+      <div class="divider divider--center"></div>
+      <span class="label" style="margin-bottom:0.8rem;">What We Do</span>
+      <h2 class="h-section">Full-Service Production</h2>
+    </div>
+
+    <div class="svc-grid-6">
+      <!-- TV Shows -->
+      <div class="card card-pad reveal d1">
+        <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+        <h3 class="h-card" style="margin-bottom:0.4rem;">TV Shows</h3>
+        <p class="body-sm">Development through delivery. Scripted, unscripted, and hybrid formats for network, streaming, and cable. Proven at Great American Family.</p>
+      </div>
+      <!-- Documentaries -->
+      <div class="card card-pad reveal d2">
+        <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg></span>
+        <h3 class="h-card" style="margin-bottom:0.4rem;">Documentaries</h3>
+        <p class="body-sm">Character-driven long- and short-form storytelling. Emmy-winning craft. Proven on <em>Red Table Talk: The Estefans</em>.</p>
+      </div>
+      <!-- Corporate -->
+      <div class="card card-pad reveal d3">
+        <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><line x1="12" y1="12" x2="12" y2="16"/><line x1="10" y1="14" x2="14" y2="14"/></svg></span>
+        <h3 class="h-card" style="margin-bottom:0.4rem;">Corporate Video</h3>
+        <p class="body-sm">Executive communications, investor content, and enterprise brand campaigns for organizations that cannot afford to look anything less than excellent.</p>
+      </div>
+      <!-- Branded Content -->
+      <div class="card card-pad reveal d4">
+        <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+        <h3 class="h-card" style="margin-bottom:0.4rem;">Branded Content</h3>
+        <p class="body-sm">Editorial-quality brand films, anthems, and cause campaigns that build equity. For brands that want to be remembered, not just noticed.</p>
+      </div>
+      <!-- Commercials -->
+      <div class="card card-pad reveal d5">
+        <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 010 7.07"/><path d="M19.07 4.93a10 10 0 010 14.14"/></svg></span>
+        <h3 class="h-card" style="margin-bottom:0.4rem;">Commercials</h3>
+        <p class="body-sm">Broadcast and digital spots with national production values. XR/virtual-production via our in-house LG ProBeam stage.</p>
+      </div>
+      <!-- Music Content -->
+      <div class="card card-pad reveal d6">
+        <span class="svc-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></span>
+        <h3 class="h-card" style="margin-bottom:0.4rem;">Music Content</h3>
+        <p class="body-sm">Music videos, concert films, live performance capture, and artist EPK packages at label and network quality.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 5 — WORK / PORTFOLIO CTA
+════════════════════════════════════════════════════════════ -->
+<style>
+  #work-cta {
+    position: relative;
+    overflow: hidden;
+    background: var(--charcoal);
+    padding: 7.5rem 0;
+    text-align: center;
+  }
+  #work-cta .wcta-grain {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0; opacity: 0.18;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E");
+    background-size: 160px;
+  }
+  #work-cta .wcta-vignette {
+    position: absolute; inset: 0; pointer-events: none; z-index: 0;
+    background: radial-gradient(ellipse 90% 100% at 50% 50%, transparent 42%, rgba(0,0,0,0.44) 100%);
+  }
+  .wcta-inner {
+    position: relative; z-index: 1;
+    max-width: 560px;
+    margin: 0 auto;
+  }
+  .wcta-rule {
+    height: 1px; width: 0;
+    background: var(--orange); opacity: 0.55;
+    margin: 0 auto 2rem;
+    transition: width 0.85s cubic-bezier(0.22,1,0.36,1) 0.2s;
+  }
+  .reveal.in .wcta-rule { width: 48px; }
+  .wcta-headline {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3.2rem);
+    font-weight: 800;
+    color: var(--bg-section);
+    letter-spacing: -0.025em;
+    line-height: 1.05;
+    margin-bottom: 1.2rem;
+    text-shadow: 0 0 30px rgba(242,233,218,0.18);
+  }
+  .wcta-body {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.92rem;
+    color: rgba(242,233,218,0.48);
+    line-height: 1.78;
+    margin-bottom: 2.4rem;
+  }
+  .wcta-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.13em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: #1a1208;
+    background: linear-gradient(160deg, #d4844c 0%, #c26a2e 55%, #a85820 100%);
+    padding: 0.9rem 2.0rem;
+    border-radius: 4px;
+    box-shadow: 0 0 0 1px rgba(194,106,46,0.40), 0 4px 18px rgba(194,106,46,0.24),
+                inset 0 1px 0 rgba(255,215,150,0.22);
+    transition: transform 0.24s cubic-bezier(0.22,1,0.36,1),
+                box-shadow 0.24s ease, filter 0.20s ease;
+  }
+  .wcta-btn:hover {
+    transform: translateY(-2px);
+    filter: brightness(1.10);
+    box-shadow: 0 0 0 1px rgba(194,106,46,0.65), 0 8px 28px rgba(194,106,46,0.38),
+                inset 0 1px 0 rgba(255,215,150,0.28);
+  }
+  .wcta-btn-arrow { transition: transform 0.24s cubic-bezier(0.22,1,0.36,1); flex-shrink:0; }
+  .wcta-btn:hover .wcta-btn-arrow { transform: translateX(3px); }
+</style>
+
+<section id="work-cta">
+  <div class="wcta-grain"    aria-hidden="true"></div>
+  <div class="wcta-vignette" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="wcta-inner reveal">
+      <div class="wcta-rule"></div>
+
+      <span class="label" style="color:var(--orange);margin-bottom:1rem;display:block;">Selected Work</span>
+
+      <h2 class="wcta-headline">View Our Work</h2>
+
+      <p class="wcta-body">Visit our main website to explore our full portfolio and recent projects.</p>
+
+      <a href="https://anacondastreetproductions.com" target="_blank" rel="noopener" class="wcta-btn">
+        Visit Main Site
+        <svg class="wcta-btn-arrow" width="13" height="13" viewBox="0 0 13 13"
+             fill="none" stroke="currentColor" stroke-width="1.9"
+             stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <line x1="2" y1="6.5" x2="11" y2="6.5"/>
+          <polyline points="7.5,3 11,6.5 7.5,10"/>
+        </svg>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 6 — BRANDS
+════════════════════════════════════════════════════════════ -->
+<section id="brands" class="brands-section">
+  <div class="container">
+
+    <div class="reveal" style="text-align:center;margin-bottom:0;">
+      <div class="divider divider--center"></div>
+      <span class="label" style="margin-bottom:0.7rem;">Client Roster</span>
+      <h2 class="brands-title">Brands That Have<br><em>Trusted Us</em></h2>
+    </div>
+
+    <div class="brands-showcase">
+
+      <!-- Row 1 -->
+      <div class="brand-cell" style="transition-delay:0.05s">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/28/Apple_TV_Plus_Logo.svg/400px-Apple_TV_Plus_Logo.svg.png" alt="Apple TV+" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-appletv brand-name-fallback">apple tv+</span>
+      </div>
+      <div class="brand-cell" style="transition-delay:0.10s">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8d/Canon_logo.svg/400px-Canon_logo.svg.png" alt="Canon" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-canon brand-name-fallback">Canon</span>
+      </div>
+      <div class="brand-cell" style="transition-delay:0.15s">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/97/Mountain_Dew_2025_logo.svg/400px-Mountain_Dew_2025_logo.svg.png" alt="MTN DEW" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-mtndew brand-name-fallback">MTN DEW</span>
+      </div>
+      <div class="brand-cell" style="transition-delay:0.20s">
+        <img class="brand-logo" src="assets/img/brands/jackd.png" alt="Jack Daniel's Tennessee Honey" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-jackd brand-name-fallback">Jack Daniel's<br>Tennessee Honey</span>
+      </div>
+
+      <!-- Row 2 -->
+      <div class="brand-cell" style="transition-delay:0.10s">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Fortune_magazine_logo_2016.svg/400px-Fortune_magazine_logo_2016.svg.png" alt="Fortune" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-fortune brand-name-fallback">Fortune</span>
+      </div>
+      <div class="brand-cell" style="transition-delay:0.15s">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/2c/Hard_Rock_Cafe_Logo.svg/400px-Hard_Rock_Cafe_Logo.svg.png" alt="Hard Rock Casino" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-hardrock brand-name-fallback">Hard Rock<br>Casino</span>
+      </div>
+      <div class="brand-cell" style="transition-delay:0.20s">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/en/c/c0/1800_Tequila_Logo.png" alt="1800 Tequila" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-1800 brand-name-fallback">1800 Tequila</span>
+      </div>
+      <div class="brand-cell" style="transition-delay:0.25s">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Planet_Hollywood_logo.svg/400px-Planet_Hollywood_logo.svg.png" alt="Planet Hollywood Resort & Casino" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-planeth brand-name-fallback">Planet Hollywood<br>Resort &amp; Casino</span>
+      </div>
+
+      <!-- Row 3 -->
+      <div class="brand-cell" style="transition-delay:0.15s">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/82/Great_American_Family_logo.svg/400px-Great_American_Family_logo.svg.png" alt="Great American Family" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-gaf brand-name-fallback">Great American Family</span>
+      </div>
+      <div class="brand-cell" style="transition-delay:0.20s">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/9/90/Spectrum_News_%282023%29.svg/400px-Spectrum_News_%282023%29.svg.png" alt="Spectrum News 1" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-spectrum brand-name-fallback">Spectrum News 1</span>
+      </div>
+      <div class="brand-cell" style="transition-delay:0.25s">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/7/74/Lucky_Brand_Jeans_logo.svg/400px-Lucky_Brand_Jeans_logo.svg.png" alt="Lucky Brand" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-lucky brand-name-fallback">Lucky Brand</span>
+      </div>
+      <div class="brand-cell" style="transition-delay:0.30s">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/8/8a/Terex-logo.svg/400px-Terex-logo.svg.png" alt="Terex" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-terex brand-name-fallback">Terex</span>
+      </div>
+
+      <!-- Row 4 -->
+      <div class="brand-cell" style="transition-delay:0.20s">
+        <img class="brand-logo" src="assets/img/brands/extratv.png" alt="Extra TV" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-extratv brand-name-fallback">Extra</span>
+      </div>
+      <div class="brand-cell" style="transition-delay:0.25s">
+        <img class="brand-logo" src="https://upload.wikimedia.org/wikipedia/commons/thumb/a/ae/Metro_By_T-Mobile_2022.svg/400px-Metro_By_T-Mobile_2022.svg.png" alt="Metro by T-Mobile" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-metro brand-name-fallback">MetroPCS</span>
+      </div>
+      <div class="brand-cell" style="transition-delay:0.30s">
+        <img class="brand-logo brand-logo-dark" src="https://vmcdrinks.com/public/img/logo.svg" alt="VMC Tequila Cocktails" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-vmc brand-name-fallback">VMC Tequila Cocktails</span>
+      </div>
+      <div class="brand-cell" style="transition-delay:0.35s">
+        <img class="brand-logo" src="https://www.longotoyota.com/static/dealer-17485/logo.png" alt="Longo Toyota" loading="lazy"
+             onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="brand-name bn-longo brand-name-fallback">Longo Toyota</span>
+      </div>
+
+    </div>
+
+    <p class="brands-more">+ Many More</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 7 — INDUSTRIES
+════════════════════════════════════════════════════════════ -->
+<section id="industries" class="sp" style="background:var(--bg-section);">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+      <div class="divider divider--center"></div>
+      <span class="label" style="margin-bottom:0.8rem;">Who We Serve</span>
+      <h2 class="h-section">Every Sector. Same Standard.</h2>
+    </div>
+
+    <div class="ind-grid reveal">
+      <div class="ind-cell">
+        <div class="ind-cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg></div>
+        <div class="ind-cell-title">Entertainment &amp; Sports</div>
+        <div class="ind-cell-desc">Network, streaming, sports teams, leagues, and athlete brands.</div>
+      </div>
+      <div class="ind-cell">
+        <div class="ind-cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg></div>
+        <div class="ind-cell-title">Music &amp; Arts</div>
+        <div class="ind-cell-desc">Music videos, EPKs, live performance, label content, and concert films.</div>
+      </div>
+      <div class="ind-cell">
+        <div class="ind-cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 7V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v2"/><line x1="2" y1="12" x2="22" y2="12"/></svg></div>
+        <div class="ind-cell-title">Corporate &amp; Fortune 500</div>
+        <div class="ind-cell-desc">Enterprise brand campaigns, executive communications, and investor content for DFW's 23+ Fortune 500 companies.</div>
+      </div>
+      <div class="ind-cell">
+        <div class="ind-cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="2" y1="22" x2="22" y2="22"/><rect x="5" y="10" width="5" height="12"/><rect x="14" y="6" width="6" height="16"/><path d="M5 10l5-5 4 4"/><line x1="14" y1="6" x2="20" y2="6"/></svg></div>
+        <div class="ind-cell-title">Real Estate &amp; Luxury</div>
+        <div class="ind-cell-desc">Cinematic property films, developer brand stories, and XR virtual walkthroughs.</div>
+      </div>
+      <div class="ind-cell">
+        <div class="ind-cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2,12 5,12 7,6 9,18 11,3 13,21 15,8 17,16 19,12 22,12"/></svg></div>
+        <div class="ind-cell-title">Healthcare &amp; Education</div>
+        <div class="ind-cell-desc">Patient education, clinical visualization, hospital branding, and pharmaceutical content.</div>
+      </div>
+      <div class="ind-cell">
+        <div class="ind-cell-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="2 10 12 2 22 10"/><line x1="2" y1="22" x2="22" y2="22"/><line x1="6" y1="22" x2="6" y2="10"/><line x1="10" y1="22" x2="10" y2="10"/><line x1="14" y1="22" x2="14" y2="10"/><line x1="18" y1="22" x2="18" y2="10"/></svg></div>
+        <div class="ind-cell-title">Government &amp; Nonprofit</div>
+        <div class="ind-cell-desc">Public awareness campaigns, impact documentaries, and MBE-certified diverse supplier engagements.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 8 — TEXAS MARKET STATS
+════════════════════════════════════════════════════════════ -->
+<section id="texas" class="sp-md" style="background:var(--charcoal);">
+  <div class="container">
+    <div class="reveal" style="text-align:center;margin-bottom:3rem;">
+      <h2 style="font-family:'Playfair Display',serif;font-size:clamp(3.2rem,7vw,6.5rem);font-weight:800;color:var(--orange);letter-spacing:-0.03em;line-height:1.0;margin-bottom:1.1rem;text-shadow:0 0 30px rgba(194,106,46,0.22);">Why Texas?</h2>
+      <p style="font-family:'Inter',sans-serif;font-size:clamp(0.9rem,1.6vw,1.1rem);font-weight:400;color:rgba(242,233,218,0.52);letter-spacing:0.01em;line-height:1.6;margin:0;">The Fastest-Growing Market in the Country.</p>
+    </div>
+    <div class="stats-row reveal d2">
+      <div class="stat-block">
+        <div class="stat-val-lg">#1</div>
+        <div class="stat-lbl-lg">Fastest-Growing Metro</div>
+        <div class="stat-sub-lg">Dallas–Fort Worth</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-val-lg">23+</div>
+        <div class="stat-lbl-lg">Fortune 500 HQs</div>
+        <div class="stat-sub-lg">More than any US metro</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-val-lg">$2T+</div>
+        <div class="stat-lbl-lg">Texas GDP</div>
+        <div class="stat-sub-lg">9th largest economy globally</div>
+      </div>
+      <div class="stat-block">
+        <div class="stat-val-lg">+72%</div>
+        <div class="stat-lbl-lg">Production Growth</div>
+        <div class="stat-sub-lg">Texas market 2018–2024</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 9 — PROCESS
+════════════════════════════════════════════════════════════ -->
+<section id="process" class="sp" style="background:var(--bg-primary);">
+  <div class="container">
+    <div class="reveal" style="text-align:center;">
+      <div class="divider divider--center"></div>
+      <span class="label" style="margin-bottom:0.8rem;">How We Work</span>
+      <h2 class="h-section">Three Phases.<br>No Guesswork.</h2>
+    </div>
+
+    <div class="process-cols">
+      <div class="process-col reveal d1">
+        <div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div>
+        <div class="process-title">Learn Your Brand</div>
+        <div class="process-desc">Discovery call, brand audit, and creative brief, all before a single camera rolls. Most production problems are actually strategy problems. We eliminate them first.</div>
+      </div>
+      <div class="process-col reveal d2">
+        <div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="6" width="14" height="12" rx="2"/><path d="M16 10l4-2v8l-4-2"/></svg></div>
+        <div class="process-title">Build Your Content</div>
+        <div class="process-desc">Pre-production through final delivery, managed entirely in-house. One team, one standard, no vendor relay race. Broadcast discipline applied to every project.</div>
+      </div>
+      <div class="process-col reveal d3">
+        <div class="process-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg></div>
+        <div class="process-title">Grow With You</div>
+        <div class="process-desc">Post-delivery analysis, content calendar planning, preferred rates for repeat clients. The best production relationships are long ones. We build for that.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 10 — ABOUT
+════════════════════════════════════════════════════════════ -->
+<section id="about" class="sp" style="background:var(--bg-secondary);">
+  <div class="container">
+    <div class="about-grid">
+      <div class="reveal-left">
+        <div class="divider"></div>
+        <span class="label" style="margin-bottom:0.8rem;">Who We Are</span>
+        <h2 class="h-section" style="margin-bottom:1.6rem;">Founded on<br>Broadcast Excellence.</h2>
+        <p style="font-family:'Inter',sans-serif;font-size:0.95rem;color:var(--brown);line-height:1.8;margin-bottom:1rem;">Anaconda Street Productions was founded in 2007 by Tony Carrasco and Omar Lugones, two broadcast veterans who met on the set of <em>Extra</em> and built a studio around a simple idea: every client deserves Emmy-winning craft.</p>
+        <p style="font-family:'Inter',sans-serif;font-size:0.95rem;color:var(--brown);line-height:1.8;margin-bottom:2rem;">From national Christmas specials to prestige streaming series, from XR commercials to corporate campaigns. ASP delivers the same standard regardless of format, platform, or budget tier.</p>
+        <div style="display:flex;gap:1.2rem;align-items:center;flex-wrap:wrap;">
+          <span style="font-family:'Inter',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--brown);border:1px solid rgba(200,180,154,0.5);padding:0.5rem 1rem;">Est. 2007</span>
+        </div>
+      </div>
+      <div class="reveal-right d2">
+        <div class="founder-pair">
+          <div class="founder-card">
+            <div class="founder-name">Tony Carrasco</div>
+            <div class="founder-role">Co-Founder</div>
+            <div class="founder-bio">Career spanning NBC, Extra, and major syndicated programs. Technical mastery and creative instinct. Showran and directed <em>Christmas on the Farm</em> for Great American Family (2024).</div>
+          </div>
+          <div class="founder-card">
+            <div class="founder-name">Omar Lugones</div>
+            <div class="founder-role">Co-Founder &amp; CEO</div>
+            <div class="founder-bio">Senior producing credits across Extra, Telemundo, and network television. Co-Executive Producer of <em>Red Table Talk: The Estefans</em>, Facebook Watch (2020–21). Leads ASP's Texas expansion.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 11 — FINAL CTA
+════════════════════════════════════════════════════════════ -->
+<section id="cta" class="sp" style="background:var(--orange);text-align:center;position:relative;overflow:hidden;">
+  <div style="position:absolute;inset:0;background:radial-gradient(ellipse at center,rgba(255,255,255,0.07) 0%,transparent 65%);pointer-events:none;"></div>
+  <div class="container" style="position:relative;z-index:1;">
+    <div class="reveal">
+      <span class="label" style="color:rgba(242,233,218,0.5);margin-bottom:0.8rem;">Ready to Begin?</span>
+      <h2 style="font-family:'Playfair Display',serif;font-weight:900;font-size:clamp(2.5rem,6vw,5.5rem);line-height:1.0;letter-spacing:-0.03em;color:#F2E9DA;margin-bottom:1rem;">Your Brand<br>Deserves the Best.</h2>
+      <p style="font-family:'Inter',sans-serif;font-size:1rem;color:rgba(242,233,218,0.65);max-width:400px;margin:0 auto 2rem;line-height:1.8;">Emmy-winning quality. Texas execution. National reach.</p>
+      <a href="#contact" class="btn btn-ghost">Start a Conversation →</a>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════════════════════════════════
+     SECTION 12 — CONTACT
+════════════════════════════════════════════════════════════ -->
+<section id="contact" class="sp" style="background:var(--bg-primary);">
+  <div class="container">
+    <div class="reveal" style="margin-bottom:3rem;">
+      <div class="divider"></div>
+      <span class="label" style="margin-bottom:0.8rem;">Get in Touch</span>
+      <h2 class="h-section">Let's Start a Project</h2>
+    </div>
+
+    <div class="contact-grid">
+      <!-- Contact Info -->
+      <div class="reveal-left">
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg></div>
+          <div>
+            <div class="contact-info-label">Email</div>
+            <a href="mailto:spalding@aspfilm.com" class="contact-info-val" style="text-decoration:none;color:inherit;">spalding@aspfilm.com</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.42 2 2 0 0 1 3.6 1.24h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.82a16 16 0 0 0 5.55 5.55l.92-.92a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div>
+            <div class="contact-info-label">Phone</div>
+            <a href="tel:5629458537" class="contact-info-val" style="text-decoration:none;color:inherit;">562.945.8537</a>
+          </div>
+        </div>
+        <div class="contact-info-item">
+          <div class="contact-info-icon"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div>
+            <div class="contact-info-label">Locations</div>
+            <div class="contact-info-val">Dallas–Fort Worth, Texas</div>
+            <div style="font-family:'Inter',sans-serif;font-size:0.78rem;color:var(--brown);margin-top:0.15rem;">HQ: Whittier, California</div>
+          </div>
+        </div>
+
+        <div style="margin-top:2.5rem;padding-top:2rem;border-top:1px solid rgba(200,180,154,0.3);">
+          <p style="font-family:'Inter',sans-serif;font-size:0.65rem;font-weight:600;letter-spacing:0.14em;text-transform:uppercase;color:var(--brown);margin-bottom:0.9rem;">What to Expect</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.82rem;color:var(--brown);line-height:1.75;margin-bottom:0.5rem;">We respond within one business day. The first conversation is a no-pressure discovery call, typically 30–60 minutes.</p>
+          <p style="font-family:'Inter',sans-serif;font-size:0.82rem;color:var(--brown);line-height:1.75;">No generic proposals. We listen first, then recommend.</p>
+        </div>
+      </div>
+
+      <!-- Form -->
+      <div class="reveal-right d2">
+        <form id="contact-form">
+          <div class="form-row" style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1rem;">
+            <div class="form-group">
+              <label class="form-label">Name</label>
+              <input type="text" name="name" class="form-input" placeholder="Your name" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Company</label>
+              <input type="text" name="company" class="form-input" placeholder="Organization" />
+            </div>
+          </div>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label class="form-label">Email</label>
+            <input type="email" name="email" class="form-input" placeholder="your@email.com" required />
+          </div>
+          <div class="form-group" style="margin-bottom:1rem;">
+            <label class="form-label">Project Type</label>
+            <select name="project_type" class="form-input">
+              <option value="" disabled selected>Select a service</option>
+              <option>TV Show / Broadcast</option>
+              <option>Documentary</option>
+              <option>Corporate Video</option>
+              <option>Branded Content</option>
+              <option>Commercial</option>
+              <option>Music Content</option>
+              <option>Other</option>
+            </select>
+          </div>
+          <div class="form-group" style="margin-bottom:1.8rem;">
+            <label class="form-label">Tell us about your project</label>
+            <textarea name="message" class="form-input" rows="5" placeholder="Brief description, timeline, any other relevant details…" style="resize:vertical;"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary" style="width:100%;">Send Message →</button>
+        </form>
+        <div id="form-success" style="display:none;flex-direction:column;align-items:center;text-align:center;padding:4rem 2rem;gap:1rem;">
+          <div style="width:56px;height:56px;border-radius:50%;background:rgba(194,106,46,0.1);border:1px solid var(--orange);display:flex;align-items:center;justify-content:center;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="var(--orange)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h3 style="font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;color:var(--charcoal);">Message Received</h3>
+          <p style="font-family:'Inter',sans-serif;font-size:0.88rem;color:var(--brown);line-height:1.7;">We'll be in touch within one business day.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════════════════════════
+     SECTION — FOLLOW THE WORK (Social)
+════════════════════════════════════════════════════════════ -->
+<section id="social" style="background:var(--bg-section);padding:5rem 0;">
+  <div class="container" style="text-align:center;">
+    <p style="font-family:'Inter',sans-serif;font-size:0.62rem;font-weight:700;letter-spacing:0.28em;text-transform:uppercase;color:var(--orange);margin-bottom:1rem;">Follow the Work</p>
+    <h2 style="font-family:'Playfair Display',serif;font-size:clamp(2rem,4vw,3.2rem);font-weight:800;color:var(--charcoal);margin-bottom:0.6rem;line-height:1.1;">Watch. Connect. Follow.</h2>
+    <p style="font-family:'Inter',sans-serif;font-size:0.9rem;color:var(--brown);opacity:0.7;margin-bottom:3.5rem;max-width:420px;margin-left:auto;margin-right:auto;">Behind-the-scenes work, finished films, and updates from the studio across every platform.</p>
+
+    <div style="display:flex;justify-content:center;align-items:stretch;gap:1px;background:rgba(30,26,22,0.1);max-width:900px;margin:0 auto;">
+
+      <!-- Vimeo -->
+      <a href="https://vimeo.com/anacondastreet" target="_blank" rel="noopener" aria-label="Watch on Vimeo"
+         style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:3rem 1.5rem;background:var(--bg-section);color:rgba(30,26,22,0.45);text-decoration:none;transition:background 0.3s,color 0.3s;"
+         onmouseover="this.style.background='rgba(26,183,234,0.08)';this.style.color='#1ab7ea';"
+         onmouseout="this.style.background='var(--bg-section)';this.style.color='rgba(30,26,22,0.45)';">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M23.977 6.416c-.105 2.338-1.739 5.543-4.894 9.609-3.268 4.247-6.026 6.374-8.29 6.374-1.409 0-2.578-1.294-3.553-3.881L5.322 12.5C4.603 9.913 3.834 8.62 3.01 8.62c-.179 0-.806.378-1.881 1.132L0 8.228c1.198-1.049 2.376-2.099 3.535-3.148C5.09 3.748 6.26 3.112 7.02 3.044c1.883-.18 3.045.995 3.482 3.525.468 2.782.796 4.512.98 5.19.543 2.48 1.146 3.72 1.806 3.72.51 0 1.27-.805 2.29-2.416 1.017-1.609 1.563-2.836 1.633-3.676.146-1.39-.4-2.085-1.633-2.085-.579 0-1.179.134-1.795.396 1.19-3.893 3.466-5.789 6.823-5.689 2.49.07 3.666 1.684 3.371 4.407z"/>
+        </svg>
+        <span style="font-family:'Inter',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Vimeo</span>
+      </a>
+
+      <!-- Instagram -->
+      <a href="https://www.instagram.com/asp_film/" target="_blank" rel="noopener" aria-label="Follow on Instagram"
+         style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:3rem 1.5rem;background:var(--bg-section);color:rgba(30,26,22,0.45);text-decoration:none;transition:background 0.3s,color 0.3s;"
+         onmouseover="this.style.background='rgba(225,48,108,0.08)';this.style.color='#e1306c';"
+         onmouseout="this.style.background='var(--bg-section)';this.style.color='rgba(30,26,22,0.45)';">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/>
+        </svg>
+        <span style="font-family:'Inter',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Instagram</span>
+      </a>
+
+      <!-- LinkedIn -->
+      <a href="https://www.linkedin.com/company/aspfilm" target="_blank" rel="noopener" aria-label="Connect on LinkedIn"
+         style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:3rem 1.5rem;background:var(--bg-section);color:rgba(30,26,22,0.45);text-decoration:none;transition:background 0.3s,color 0.3s;"
+         onmouseover="this.style.background='rgba(0,119,181,0.08)';this.style.color='#0077b5';"
+         onmouseout="this.style.background='var(--bg-section)';this.style.color='rgba(30,26,22,0.45)';">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+        </svg>
+        <span style="font-family:'Inter',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">LinkedIn</span>
+      </a>
+
+      <!-- Facebook -->
+      <a href="https://www.facebook.com/anacondastreet/" target="_blank" rel="noopener" aria-label="Follow on Facebook"
+         style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.1rem;padding:3rem 1.5rem;background:var(--bg-section);color:rgba(30,26,22,0.45);text-decoration:none;transition:background 0.3s,color 0.3s;"
+         onmouseover="this.style.background='rgba(24,119,242,0.08)';this.style.color='#1877f2';"
+         onmouseout="this.style.background='var(--bg-section)';this.style.color='rgba(30,26,22,0.45)';">
+        <svg width="44" height="44" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+        </svg>
+        <span style="font-family:'Inter',sans-serif;font-size:0.7rem;font-weight:700;letter-spacing:0.18em;text-transform:uppercase;">Facebook</span>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<div id="footer-slot"></div>
+
+<script>
+(function(){
+  var gate = document.querySelector('.film-gate');
+  var roll = document.getElementById('filmRoll');
+  if(!gate || !roll) return;
+
+  // ── Continuous rAF loop — NEVER stops ──────────────────────────
+  // pos: current translateX in px (always negative, scrolling left)
+  // Speed in px/frame at 60fps ≈ 1px → ~52s for one full cycle
+  var pos = 0;
+  var speed = 1.0;        // auto-scroll speed (px per frame)
+  var userDelta = 0;      // accumulated user interaction delta
+  var isDragging = false;
+  var startX = 0;
+
+  function loop(){
+    // Auto-advance (always runs)
+    pos -= speed;
+
+    // Apply any user-contributed delta this frame then decay it
+    if(userDelta !== 0){
+      pos += userDelta;
+      userDelta = 0;
+    }
+
+    // Seamless wrap: when we've consumed one full set, snap back
+    var halfW = roll.scrollWidth / 2;
+    if(halfW > 0){
+      // Keep pos in [-halfW, 0)
+      pos = ((pos % -halfW) - halfW) % -halfW;
+      // Ensure it never goes positive
+      if(pos > 0) pos -= halfW;
+    }
+
+    roll.style.transform = 'translateX(' + pos + 'px)';
+    requestAnimationFrame(loop);
+  }
+
+  // Start immediately once layout is ready
+  requestAnimationFrame(loop);
+
+  // ── User interaction: modify pos directly, never pause loop ────
+
+  // Mouse drag
+  gate.addEventListener('mousedown', function(e){
+    if(e.button !== 0) return;
+    isDragging = true;
+    startX = e.clientX;
+    gate.classList.add('is-dragging');
+    e.preventDefault();
+  });
+  document.addEventListener('mousemove', function(e){
+    if(!isDragging) return;
+    var delta = e.clientX - startX;
+    startX = e.clientX;
+    userDelta += delta;   // fed into loop next frame
+  });
+  document.addEventListener('mouseup', function(){
+    if(!isDragging) return;
+    isDragging = false;
+    gate.classList.remove('is-dragging');
+  });
+
+  // Touch
+  gate.addEventListener('touchstart', function(e){
+    isDragging = true;
+    startX = e.touches[0].clientX;
+  },{passive:true});
+  gate.addEventListener('touchmove', function(e){
+    if(!isDragging) return;
+    var delta = e.touches[0].clientX - startX;
+    startX = e.touches[0].clientX;
+    userDelta += delta;
+  },{passive:true});
+  gate.addEventListener('touchend', function(){ isDragging = false; });
+
+  // Scroll wheel / trackpad → horizontal pan
+  gate.addEventListener('wheel', function(e){
+    e.preventDefault();
+    var delta = Math.abs(e.deltaX) > Math.abs(e.deltaY) ? -e.deltaX : -e.deltaY;
+    userDelta += delta * 1.6;
+  },{passive:false});
+
+})();
+</script>
+
+<script>
+// ── Cinematic lighting system — sweep + shimmer + logo highlights ─────
+(function(){
+  'use strict';
+  var gate      = document.querySelector('.film-gate');
+  var roll      = document.getElementById('filmRoll');
+  var sweepEl   = document.querySelector('.film-light-sweep');
+  var shimmerEl = document.querySelector('.film-shimmer');
+  if(!gate || !sweepEl) return;
+
+  var frames   = Array.from(gate.querySelectorAll('.film-frame'));
+  var BEAM_W   = 600;    // px — must match CSS .film-light-sweep width
+  var SHIM_W   = 300;    // px — must match CSS .film-shimmer width
+  var PERIOD   = 9000;   // ms per full sweep cycle
+  var ACTIVE   = 0.68;   // fraction of cycle where beam is crossing screen (rest = pause)
+  var t0       = performance.now();
+
+  // Shimmer lerp state (position as 0–1 fraction of gate width)
+  var shimX    = 0.40;
+  var shimGoal = 0.40;
+
+  function lerp(a,b,t){ return a + (b-a)*t; }
+
+  function getRollX(){
+    var tr = window.getComputedStyle(roll).transform;
+    if(!tr || tr==='none') return 0;
+    var m = tr.match(/matrix\(([^)]+)\)/);
+    return m ? (parseFloat(m[1].split(',')[4])||0) : 0;
+  }
+
+  function tick(now){
+    var gW = gate.offsetWidth;
+
+    // ─── 1. Primary sweep beam (linear, JS-driven) ────────────────
+    var phase   = ((now - t0) % PERIOD) / PERIOD;  // 0 → 1
+    var beamX;
+    if(phase < ACTIVE){
+      // Constant-velocity cross (linear = studio light)
+      beamX = -BEAM_W + (phase/ACTIVE) * (gW + BEAM_W * 1.35);
+    } else {
+      beamX = gW + BEAM_W;   // parked off-screen right during pause
+    }
+    sweepEl.style.transform = 'translateX('+beamX.toFixed(1)+'px)';
+
+    // ─── 2. Logo highlights — disabled (beam passes over logos without interacting) ─
+
+    // ─── 3. Scroll-driven shimmer (parallax layer) ────────────────
+    if(shimmerEl && gW > 0){
+      var rect    = gate.getBoundingClientRect();
+      var vH      = window.innerHeight;
+      // scrollFrac: 0 when section just enters bottom, 1 when section exits top
+      var scrollF = Math.max(0, Math.min(1, (vH - rect.top) / (vH + rect.height)));
+      shimGoal    = 0.10 + scrollF * 0.80;          // sweeps 10%→90% of gate width
+      shimX       = lerp(shimX, shimGoal, 0.030);   // gentle lag (parallax feel)
+      shimmerEl.style.transform = 'translateX('+(shimX*gW - SHIM_W*0.5).toFixed(1)+'px)';
+    }
+
+    requestAnimationFrame(tick);
+  }
+
+  requestAnimationFrame(tick);
+})();
+</script>
+
+<script>
+// ── Brand cell staggered entrance ────────────────────────────────────
+// Uses getBoundingClientRect on scroll/load — more reliable than IO
+// when a parent has overflow:hidden (which can confuse IO clipping math)
+(function(){
+  var cells = Array.from(document.querySelectorAll('.brand-cell'));
+  if(!cells.length) return;
+
+  function revealVisible() {
+    var vh = window.innerHeight || document.documentElement.clientHeight;
+    var changed = false;
+    for(var i = 0; i < cells.length; i++) {
+      if(cells[i].classList.contains('in-view')) continue;
+      var r = cells[i].getBoundingClientRect();
+      // Show when top edge is within viewport (with 30px bottom buffer)
+      if(r.top < vh - 30 && r.bottom > 0) {
+        cells[i].classList.add('in-view');
+        changed = true;
+      }
+    }
+    // Once all revealed, remove the listener
+    if(cells.every(function(c){ return c.classList.contains('in-view'); })) {
+      window.removeEventListener('scroll', revealVisible, true);
+    }
+  }
+
+  // Check on scroll (passive, capture phase catches all scroll containers)
+  window.addEventListener('scroll', revealVisible, {passive:true, capture:true});
+  // Check once DOM is fully painted
+  if(document.readyState === 'complete') {
+    revealVisible();
+  } else {
+    window.addEventListener('load', revealVisible);
+  }
+  // Belt-and-suspenders: also check after a short delay
+  setTimeout(revealVisible, 300);
+  setTimeout(revealVisible, 800);
+})();
+</script>
+
+<script src="assets/js/components.js"></script>
+<script src="assets/js/main.js"></script>
+
+<script>
+(function(){
+  var form    = document.getElementById('contact-form');
+  var success = document.getElementById('form-success');
+  var btn     = form ? form.querySelector('[type="submit"]') : null;
+  if(!form) return;
+
+  form.addEventListener('submit', async function(e){
+    e.preventDefault();
+
+    var name    = form.querySelector('[name="name"]').value.trim();
+    var company = form.querySelector('[name="company"]').value.trim();
+    var email   = form.querySelector('[name="email"]').value.trim();
+    var project = form.querySelector('[name="project_type"]').value.trim();
+    var message = form.querySelector('[name="message"]').value.trim();
+
+    if(!name || !email || !message){
+      alert('Please fill in your name, email, and message.');
+      return;
+    }
+
+    btn.disabled    = true;
+    btn.textContent = 'Sending…';
+
+    try {
+      var res = await fetch('https://aspfilm-website.vercel.app/api/contact', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify({ name, company, email, project_type: project, message })
+      });
+
+      if(res.ok){
+        form.style.display = 'none';
+        if(success) success.style.display = 'flex';
+        form.reset();
+      } else {
+        var data = await res.json().catch(function(){ return {}; });
+        alert(data.error || 'Something went wrong. Please try again.');
+        btn.disabled    = false;
+        btn.textContent = 'Send Message →';
+      }
+    } catch(err){
+      alert('Unable to send. Please email us directly at spalding@aspfilm.com');
+      btn.disabled    = false;
+      btn.textContent = 'Send Message →';
+    }
+  });
+})();
+</script>
+</body>
+</html>
